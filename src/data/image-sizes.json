@@ -1,0 +1,142 @@
+{
+ "about/a_realistic_high_quality_photo_of_a_pest_control": [
+  1448,
+  1086
+ ],
+ "hero/technician-spraying-home": [
+  2000,
+  1333
+ ],
+ "services/cockroach/cockroach-close-up": [
+  1400,
+  933
+ ],
+ "services/bed-bug/bed-bug-on-fibres": [
+  1400,
+  927
+ ],
+ "services/termite/termite-workers": [
+  1400,
+  933
+ ],
+ "services/termite/termite-damaged-wood": [
+  1400,
+  1050
+ ],
+ "services/mosquito/mosquito-close-up": [
+  933,
+  1400
+ ],
+ "services/ant/ants-on-stone-surface": [
+  933,
+  1400
+ ],
+ "services/fly/housefly-close-up": [
+  1400,
+  933
+ ],
+ "services/rodent/rat-at-entry-gap": [
+  1400,
+  933
+ ],
+ "services/spider/spider-on-web": [
+  934,
+  1400
+ ],
+ "services/lizard/house-gecko-on-wall": [
+  886,
+  1400
+ ],
+ "about/garden-sprayer-walk": [
+  1400,
+  933
+ ],
+ "about/pressure-sprayer-equipment": [
+  933,
+  1400
+ ],
+ "residential/house-with-garden": [
+  1600,
+  900
+ ],
+ "residential/apartment-building": [
+  1600,
+  1201
+ ],
+ "residential/society-courtyard-gardens": [
+  1600,
+  1068
+ ],
+ "residential/living-room-with-plants": [
+  1600,
+  1067
+ ],
+ "residential/technician-treating-home": [
+  1068,
+  1600
+ ],
+ "commercial/restaurant-dining-room": [
+  1600,
+  1020
+ ],
+ "commercial/hotel-reception-desk": [
+  1280,
+  1600
+ ],
+ "commercial/open-plan-office": [
+  1600,
+  1200
+ ],
+ "commercial/hospital-corridor": [
+  1600,
+  1200
+ ],
+ "commercial/empty-classroom": [
+  1600,
+  900
+ ],
+ "commercial/warehouse-aisle": [
+  1200,
+  1600
+ ],
+ "commercial/food-processing-hall": [
+  1600,
+  1067
+ ],
+ "commercial/office-park-building": [
+  1098,
+  1600
+ ],
+ "sanitization/surface-spraying": [
+  1600,
+  1067
+ ],
+ "sanitization/ulv-mist-treatment": [
+  1600,
+  1067
+ ],
+ "sanitization/thermal-fogging": [
+  1067,
+  1600
+ ],
+ "pests/cockroach": [
+  274,
+  280
+ ],
+ "pests/mosquito": [
+  280,
+  171
+ ],
+ "pests/mouse": [
+  280,
+  152
+ ],
+ "pests/fly": [
+  280,
+  154
+ ],
+ "pests/ant": [
+  272,
+  212
+ ]
+}

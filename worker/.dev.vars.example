@@ -1,0 +1,4 @@
+# Copy to worker/.dev.vars for local testing (ignored by git). Never commit a real key.
+RESEND_API_KEY=re_your_key_here
+ENQUIRY_FROM=Ample Website <onboarding@resend.dev>
+ALLOWED_ORIGINS=http://localhost:3000
