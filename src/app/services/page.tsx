@@ -26,11 +26,11 @@ export default function ServicesPage() {
       <div className="container sv-body">
         <section aria-labelledby="sv-pest">
           <Reveal><h2 id="sv-pest" className="sv-head">Pest Control Services</h2></Reveal>
-          <ServiceTileList services={mainServices.slice(0, 8)} />
+          <ServiceTileList services={mainServices.slice(0, 11)} />
         </section>
         <section aria-labelledby="sv-other">
           <Reveal><h2 id="sv-other" className="sv-head">Other Services</h2></Reveal>
-          <ServiceTileList services={mainServices.slice(8)} round columns={3} />
+          <ServiceTileList services={mainServices.slice(11)} round columns={3} />
         </section>
       </div>
     </div>

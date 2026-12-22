@@ -294,5 +294,21 @@
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
   "author": "Judy Gallagher"
+ },
+ {
+  "file": "services/wood-borer/furniture-beetle.webp",
+  "url": "https://commons.wikimedia.org/wiki/File:Furniture_beetle_(woodworm)_(NH266)_(14571152136).jpg",
+  "source": "Wikimedia Commons",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "author": "David Short from Windsor, UK"
+ },
+ {
+  "file": "services/silverfish/silverfish-insect.webp",
+  "url": "https://commons.wikimedia.org/wiki/File:LepismaSaccharina.jpg",
+  "source": "Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "Christian Fischer"
  }
 ]

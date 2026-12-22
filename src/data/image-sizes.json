@@ -138,5 +138,13 @@
  "pests/ant": [
   272,
   212
+ ],
+ "services/wood-borer/furniture-beetle": [
+  825,
+  496
+ ],
+ "services/silverfish/silverfish-insect": [
+  1400,
+  1050
  ]
 }

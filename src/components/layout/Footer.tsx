@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { company, contact, developer } from "@/data/company";
 import { categories, categoryPath } from "@/data/services";
-import { mailHref, telHref } from "@/lib/contact";
+import { formatPhone, mailHref, telHref } from "@/lib/contact";
 import { Logo } from "./Logo";
 
 export function Footer() {
@@ -31,8 +31,8 @@ export function Footer() {
         <div>
           <h2>Contact</h2>
           <ul className="footer-contact">
-            {contact.phones.slice(0, 1).map((p) => (
-              <li key={p}><Phone aria-hidden size={16} /><a href={telHref(p)}>{p}</a></li>
+            {contact.phones.map((p) => (
+              <li key={p}><Phone aria-hidden size={16} /><a href={telHref(p)}>{formatPhone(p)}</a></li>
             ))}
             <li><Mail aria-hidden size={16} /><a href={mailHref}>{contact.email}</a></li>
             <li><MapPin aria-hidden size={16} /><address>{contact.addressLines.join(" ")}</address></li>

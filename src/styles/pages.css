@@ -767,3 +767,20 @@ a.sd-step:hover { box-shadow: 0 4px 10px -4px rgb(15 47 33 / 35%); translate: 0 
 .sd-step.is-off { opacity: 0.45; background: rgb(15 47 33 / 5%); border-color: rgb(15 47 33 / 18%); color: #5b6b61; cursor: not-allowed; box-shadow: none; }
 @media (max-width: 380px) { .sd-step { padding: 0 8px; font-size: 0.7rem; } }
 @media (max-width: 599px) { .sd-bar .sd-hero-nav { padding-block: 6px; } }
+
+/* About: government-registered trust banner. */
+.ab-trust { padding-block: clamp(8px, 2vw, 20px) 0; }
+.ab-trust-card { position: relative; display: flex; align-items: center; gap: clamp(16px, 3vw, 30px); max-width: 62rem; margin-inline: auto; padding: clamp(18px, 3vw, 28px) clamp(18px, 3.4vw, 36px); border: 1px solid rgb(95 158 31 / 35%); border-left: 5px solid var(--lime); border-radius: 20px; background: linear-gradient(120deg, #fff, #f3f8e4); box-shadow: 0 14px 34px -24px rgb(15 47 33 / 45%); }
+.ab-trust-badge { position: relative; flex: none; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #1f6a47, var(--forest-deep)); color: var(--lime-soft, #c6e36f); box-shadow: 0 0 0 5px #e4efcc; }
+.ab-trust-tick { position: absolute; right: -4px; bottom: -2px; padding: 2px; border-radius: 50%; background: var(--lime); color: var(--forest-deep); }
+.ab-trust-card .ab-eyebrow { margin: 0 0 4px; }
+.ab-trust-card h2 { margin: 0 0 8px; font-size: clamp(1.25rem, 1rem + 1.1vw, 1.75rem); line-height: 1.2; color: var(--forest-deep); }
+.ab-trust-card p:last-child { margin: 0; font-family: var(--font-ui); line-height: 1.6; color: #25352b; }
+@media (max-width: 599px) { .ab-trust-card { flex-direction: column; align-items: flex-start; border-left-width: 1px; border-top: 5px solid var(--lime); } .ab-trust-badge { width: 64px; height: 64px; } }
+
+/* Lizard, wood borer and silverfish (PestField). */
+.pa-sf-tail { fill: none; stroke: #55616a; stroke-width: 2.4; stroke-linecap: round; }
+.pa-lizard .rc-rig { animation-duration: 0.9s; }
+.pa-silverfish .rc-rig { animation-duration: 0.22s; }
+.pa-tail path.pa-fill { fill: #d9b898; }
+.pa-silverfish .pa-tail path { fill: none; }

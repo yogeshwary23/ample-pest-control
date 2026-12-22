@@ -197,6 +197,20 @@ const pestServices: Service[] = [
     overview: [pestOverview("lizards")], properties: everywhere,
     image: "services/lizard/house-gecko-on-wall", alt: "House gecko climbing an interior wall", bookAs: "lizard-control",
   },
+  {
+    slug: "wood-borer-control", category: "pest-control", title: "Wood Borer Control",
+    short: "Inspection and treatment for wood borers in furniture, doors and wooden structures.",
+    intro: "Wood borers tunnel through furniture, doors and beams, often unseen. We inspect, treat the wood and advise on prevention.",
+    overview: [pestOverview("wood borers")], properties: everywhere,
+    image: "services/wood-borer/furniture-beetle", alt: "Furniture beetle, a common wood borer", bookAs: "wood-borer-control",
+  },
+  {
+    slug: "silverfish-control", category: "pest-control", title: "Silverfish Control",
+    short: "Inspection, treatment and prevention for silverfish in books, clothes and stored items.",
+    intro: "Silverfish damage paper, books, clothes and cardboard in damp, dark places. We inspect, treat and advise on prevention.",
+    overview: [pestOverview("silverfish")], properties: everywhere,
+    image: "services/silverfish/silverfish-insect", alt: "Silverfish, a small silvery wingless insect", bookAs: "silverfish-control",
+  },
 ];
 
 const bookAsByCategory = {

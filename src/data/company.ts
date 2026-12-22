@@ -26,8 +26,13 @@ export const company = {
 export const developer = { name: "YODYNIX", url: "https://yodynix.com/" as string | null };
 
 export const contact = {
-  phones: ["9657972121"],
-  whatsapp: "919657972121", // India country code + Phone 1
+  phones: ["9657972121", "9657952121"],
+  whatsapp: "919657972121", // India country code + Phone 1 (the default for every WhatsApp link)
+  /** Every WhatsApp contact; the floating button lets visitors choose between them. */
+  whatsappNumbers: [
+    { number: "919657972121", label: "WhatsApp 1" },
+    { number: "919657952121", label: "WhatsApp 2" },
+  ],
   email: "amplepestcontrolservices@gmail.com",
   addressLines: [
     "Sr.No41/2A Plot No-37,",

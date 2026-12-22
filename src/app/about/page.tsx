@@ -1,4 +1,4 @@
-import { Building2, CalendarCheck, Check, ClipboardList, Eye, HeartHandshake, Home, IndianRupee, Leaf, Search, Sparkles, SprayCan, Target, UserCheck } from "lucide-react";
+import { BadgeCheck, Building2, CalendarCheck, Check, ClipboardList, Eye, HeartHandshake, Home, IndianRupee, Leaf, Search, Sparkles, SprayCan, Target, ShieldCheck, UserCheck } from "lucide-react";
 import { company, verifiedClaims, whyChooseUs } from "@/data/company";
 import { pageMeta } from "@/lib/seo";
 import { Reveal } from "@/components/animations/Reveal";
@@ -57,6 +57,22 @@ export default function AboutPage() {
             <ul className="ab-ticks" aria-label="Company focus">
               {focus.map((f) => <li key={f}><Check aria-hidden size={16} />{f}</li>)}
             </ul>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="ab-section ab-trust" aria-labelledby="ab-trust-title">
+        <div className="container">
+          <Reveal className="ab-trust-card">
+            <span className="ab-trust-badge" aria-hidden="true">
+              <ShieldCheck size={38} strokeWidth={1.7} />
+              <BadgeCheck className="ab-trust-tick" size={22} strokeWidth={2.2} />
+            </span>
+            <div>
+              <p className="ab-eyebrow">Trust &amp; credibility</p>
+              <h2 id="ab-trust-title">Government Registered Pest Control Service Provider</h2>
+              <p>{company.name} is a government registered pest control service provider in {company.city}, serving homes, offices and commercial properties with trained professionals and a clear, honest approach.</p>
+            </div>
           </Reveal>
         </div>
       </section>

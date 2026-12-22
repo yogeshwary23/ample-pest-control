@@ -4,13 +4,13 @@ import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { startCrawlers, type Cast, type CrawlerOptions } from "./crawler-engine";
 
 /**
- * The ambient pests for the other service pages: mosquito, ant, fly, rodent, termite and spider. Each page gets
+ * The ambient pests for the other service pages: mosquito, ant, fly, rodent, termite, spider, lizard, wood borer and silverfish. Each page gets
  * its own species, drawn for that page, and moved by the same engine as the cockroaches and bed bugs
  * (crawler-engine.ts). The ants are a real photograph; the others are original vector drawings whose legs, wings
  * and tails are animated with CSS transforms. Nothing runs with reduced motion, and the layer ignores the pointer.
  */
 
-export type Species = "mosquito" | "ant" | "fly" | "rodent" | "termite" | "spider";
+export type Species = "mosquito" | "ant" | "fly" | "rodent" | "termite" | "spider" | "lizard" | "woodborer" | "silverfish";
 
 type Art = (id: string) => ReactNode;
 type Spec = {
@@ -231,6 +231,98 @@ const SPECIES: Record<Species, Spec> = {
         <ellipse cx="80" cy="63" rx="16" ry="19" fill={`url(#${id}ce)`} stroke="#150e08" strokeWidth="1.6" />
         {[[74, 50], [86, 50], [71, 55], [89, 55], [77, 47], [83, 47]].map(([x, y]) => <circle key={`${x}${y}`} cx={x} cy={y} r="1.9" fill="#0a0604" />)}
         <path d="M76 45 L74 36 M84 45 L86 36" stroke="#150e08" strokeWidth="2.6" strokeLinecap="round" />
+      </>
+    ),
+  },
+  /* ---------------------------------------------------------------- lizards (small house geckos) */
+  lizard: {
+    w: 100, h: 240, pivot: { x: 50, y: 92 }, forward: UP,
+    vars: { ["--edge" as string]: "#6a4a35", ["--core" as string]: "#d8b596", ["--ew" as string]: "7", ["--cw" as string]: "4.4" },
+    cast: [
+      { kind: "across", base: 150, size: 0.3, gait: 0.14, first: 1400 },
+      { kind: "diagonal", base: 120, size: 0.27, gait: 0.16, first: 5200 },
+      { kind: "down", base: 170, size: 0.25, gait: 0.13, first: 9000 },
+      { kind: "across", base: 105, size: 0.28, gait: 0.17, first: 13000 },
+    ],
+    options: { limit: [3, 4], away: [7, 18], pause: [0.9, 2.8], between: [2, 4.5], wander: { amp: 0.5, freq: 1.6, turn: 3.6, land: 0 } },
+    art: (id) => (
+      <>
+        <defs>
+          <linearGradient id={`${id}bd`} x1="0" x2="1"><stop offset="0" stopColor="#b98f6d" /><stop offset=".5" stopColor="#e3c4a4" /><stop offset="1" stopColor="#b48a68" /></linearGradient>
+          <linearGradient id={`${id}tl`} x1="0" x2="1"><stop offset="0" stopColor="#a98160" /><stop offset=".5" stopColor="#d9b898" /><stop offset="1" stopColor="#a47b5b" /></linearGradient>
+        </defs>
+        <g className="pa-tail" style={{ transformOrigin: "50px 128px", ["--amp" as string]: "9deg" }}>
+          <path className="pa-fill" d="M41 124 C36 164 58 198 49 236 C57 198 68 160 59 124Z" style={{ fill: `url(#${id}tl)`, stroke: "#6a4a35", strokeWidth: 1.4 }} />
+          {[150, 170, 190, 208].map((y, i) => <path key={y} d={`M${46 - i} ${y} L${55 + i} ${y}`} stroke="#8a6648" strokeWidth="1.2" opacity=".55" />)}
+        </g>
+        <Pair w={100} from={[36, 70]} via={[18, 60]} to={[8, 74]} group="a" amp={14} />
+        <Pair w={100} from={[36, 112]} via={[16, 116]} to={[8, 136]} group="b" amp={14} />
+        <ellipse cx="50" cy="94" rx="17" ry="38" fill={`url(#${id}bd)`} stroke="#6a4a35" strokeWidth="1.6" />
+        {[[44, 80], [56, 84], [46, 98], [55, 104], [47, 114]].map(([x, y]) => <circle key={`${x}${y}`} cx={x} cy={y} r="2.1" fill="#8a6648" opacity=".6" />)}
+        <path d="M50 12 C66 16 70 40 62 58 L38 58 C30 40 34 16 50 12Z" fill={`url(#${id}bd)`} stroke="#6a4a35" strokeWidth="1.6" />
+        <circle cx="41" cy="31" r="5.6" fill="#1a110b" stroke="#6a4a35" strokeWidth="1" /><circle cx="59" cy="31" r="5.6" fill="#1a110b" stroke="#6a4a35" strokeWidth="1" />
+        <circle cx="39.4" cy="29.2" r="1.6" fill="#fff" opacity=".7" /><circle cx="57.4" cy="29.2" r="1.6" fill="#fff" opacity=".7" />
+        <circle cx="47" cy="16" r="1" fill="#6a4a35" /><circle cx="53" cy="16" r="1" fill="#6a4a35" />
+      </>
+    ),
+  },
+  /* ---------------------------------------------------------------- wood borers (furniture beetles) */
+  woodborer: {
+    w: 90, h: 150, pivot: { x: 45, y: 78 }, forward: UP,
+    vars: { ["--edge" as string]: "#2a1a0d", ["--core" as string]: "#7a5230", ["--ew" as string]: "3.6", ["--cw" as string]: "1.8" },
+    cast: [
+      { kind: "across", base: 52, size: 0.3, gait: 0.2, first: 1100 },
+      { kind: "diagonal", base: 40, size: 0.27, gait: 0.24, first: 4800 },
+      { kind: "down", base: 60, size: 0.29, gait: 0.19, first: 8600 },
+      { kind: "across", base: 46, size: 0.26, gait: 0.22, first: 12400 },
+    ],
+    options: { limit: [3, 4], away: [6, 16], pause: [0.8, 2.4], between: [2, 4.2], wander: { amp: 0.4, freq: 1.8, turn: 3, land: 0 } },
+    art: (id) => (
+      <>
+        <defs>
+          <radialGradient id={`${id}el`} cx="42%" cy="30%" r="85%"><stop offset="0" stopColor="#a47445" /><stop offset=".55" stopColor="#6b4526" /><stop offset="1" stopColor="#3b2412" /></radialGradient>
+          <radialGradient id={`${id}pn`} cx="42%" cy="30%" r="85%"><stop offset="0" stopColor="#93653a" /><stop offset="1" stopColor="#4a2e17" /></radialGradient>
+        </defs>
+        <Pair w={90} from={[31, 56]} via={[12, 46]} to={[4, 58]} group="a" amp={10} />
+        <Pair w={90} from={[29, 70]} via={[9, 72]} to={[3, 90]} group="b" amp={10} />
+        <Pair w={90} from={[31, 86]} via={[13, 100]} to={[7, 122]} group="a" amp={10} />
+        <ellipse cx="45" cy="92" rx="22" ry="44" fill={`url(#${id}el)`} stroke="#2a1a0d" strokeWidth="1.6" />
+        <path d="M45 50 L45 136" stroke="#2a1a0d" strokeWidth="1.2" opacity=".6" />
+        {[-12, -6, 6, 12].map((o) => <path key={o} d={`M${45 + o} 56 Q${45 + o * 1.35} 94 ${45 + o} 130`} stroke="#c09462" strokeWidth=".9" fill="none" opacity=".45" />)}
+        <path d="M24 56 C24 34 66 34 66 56 C60 62 30 62 24 56Z" fill={`url(#${id}pn)`} stroke="#2a1a0d" strokeWidth="1.6" />
+        <path d="M33 33 L30 24 M57 33 L60 24" stroke="#2a1a0d" strokeWidth="1.6" strokeLinecap="round" />
+        <path d="M36 36 Q26 24 20 10 M54 36 Q64 24 70 10" stroke="#4a2e17" strokeWidth="1.3" fill="none" />
+        {[[22, 14], [19, 9], [16, 5], [68, 14], [71, 9], [74, 5]].map(([x, y]) => <ellipse key={`${x}${y}`} cx={x} cy={y} rx="2.6" ry="1.9" fill="#7a5230" stroke="#2a1a0d" strokeWidth=".6" />)}
+      </>
+    ),
+  },
+  /* ---------------------------------------------------------------- silverfish */
+  silverfish: {
+    w: 80, h: 190, pivot: { x: 40, y: 62 }, forward: UP,
+    vars: { ["--edge" as string]: "#3b464d", ["--core" as string]: "#aeb8be", ["--ew" as string]: "4.2", ["--cw" as string]: "2.2" },
+    cast: [
+      { kind: "across", base: 210, size: 0.3, gait: 0.1, first: 900 },
+      { kind: "diagonal", base: 170, size: 0.28, gait: 0.11, first: 4200 },
+      { kind: "down", base: 240, size: 0.26, gait: 0.1, first: 7600 },
+      { kind: "across", base: 190, size: 0.29, gait: 0.12, first: 11000 },
+    ],
+    options: { limit: [3, 4], away: [6, 15], pause: [0.4, 1.4], between: [1.6, 3.4], wander: { amp: 0.9, freq: 3, turn: 6, land: 0 } },
+    art: (id) => (
+      <>
+        <defs>
+          <linearGradient id={`${id}bd`} x1="0" x2="1"><stop offset="0" stopColor="#8d979e" /><stop offset=".45" stopColor="#eef1f3" /><stop offset="1" stopColor="#8a949b" /></linearGradient>
+        </defs>
+        <g className="pa-tail pa-fish-tail" style={{ transformOrigin: "40px 132px", ["--amp" as string]: "7deg" }}>
+          <path d="M40 130 L40 184 M37 128 L22 178 M43 128 L58 178" className="pa-sf-tail" />
+        </g>
+        <Pair w={80} from={[31, 56]} via={[14, 52]} to={[6, 64]} group="a" amp={10} />
+        <Pair w={80} from={[31, 66]} via={[12, 72]} to={[5, 88]} group="b" amp={10} />
+        <Pair w={80} from={[33, 78]} via={[16, 92]} to={[10, 112]} group="a" amp={10} />
+        <path d="M40 40 C54 40 56 58 53 76 C50 100 46 120 40 134 C34 120 30 100 27 76 C24 58 26 40 40 40Z" fill={`url(#${id}bd)`} stroke="#3b464d" strokeWidth="2" />
+        {[62, 72, 82, 92, 102, 112].map((y) => <path key={y} d={`M${29 + (y - 62) * 0.1} ${y} Q40 ${y + 4} ${51 - (y - 62) * 0.1} ${y}`} stroke="#6d7880" strokeWidth="1" fill="none" opacity=".6" />)}
+        <ellipse cx="40" cy="38" rx="9" ry="8" fill="#b9c2c8" stroke="#4f5b63" strokeWidth="1.4" />
+        <circle cx="35.5" cy="36" r="1.9" fill="#1d2327" /><circle cx="44.5" cy="36" r="1.9" fill="#1d2327" />
+        <path d="M36 32 C30 20 22 10 14 2 M44 32 C50 20 58 10 66 2" stroke="#59656d" strokeWidth="1.2" fill="none" />
       </>
     ),
   },

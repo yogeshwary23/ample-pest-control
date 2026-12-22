@@ -55,7 +55,7 @@ export interface MainService {
   /** When present the page uses a single-column layout with a "Who we serve" card grid. */
   /** Single-column layout: every section is its own full-width card, one under the other. */
   /** A tiny ambient animation for this page only (see CockroachCrawler). */
-  ambient?: "cockroach" | "bedbug" | "mosquito" | "ant" | "fly" | "rodent" | "termite" | "spider";
+  ambient?: "cockroach" | "bedbug" | "mosquito" | "ant" | "fly" | "rodent" | "termite" | "spider" | "lizard" | "woodborer" | "silverfish";
   stacked?: boolean;
   /** Name-only cards linking to the matching service page (the client text gives no per-pest description). */
   pests?: { heading: string; items: { icon: "bug" | "bed" | "worm" | "rat" | "web"; title: string; href: string }[] };
@@ -348,6 +348,153 @@ export const mainServices: MainService[] = [
     ],
   },
   {
+    slug: "lizard-control",
+    title: "Lizard Control",
+    short: "Professional lizard control in Pune, with humane handling wherever possible.",
+    description: "Lizard control in Pune from Ample Pest Control Services: inspection, humane capture and relocation where possible, and advice to keep lizards out of homes and offices.",
+    image: "services/lizard/house-gecko-on-wall",
+    alt: "House gecko climbing an interior wall",
+    bookAs: "lizard-control",
+    ambient: "lizard",
+    sections: [
+      {
+        id: "lizard-control-in-pune", col: "left", heading: "Lizard control in Pune",
+        blocks: [{ kind: "p", items: [
+          "A lizard is a reptile that may be small in size, but it can make life in your home or office troublesome. Lizards can appear from almost anywhere and cause irritation, break your concentration and disturb your daily routine. Most of them are harmless to humans, but prevention is better than cure, and no one wants unwanted lizards inside their property.",
+          "We have a professional team experienced in lizard control. We have dealt with these problems for many years and have good experience in managing lizard-related concerns.",
+          "At Ample Pest Control Services, we use modern techniques to make the process faster and safer. Our approach focuses on humane handling wherever possible. Lizards found during treatment are safely captured and relocated to a suitable habitat, subject to local wildlife regulations and applicable permissions.",
+        ] }],
+      },
+      {
+        id: "our-lizard-approach", col: "right", heading: "Our approach",
+        blocks: [
+          { kind: "p", items: ["Every property is different, and so is every lizard species, so we do not treat all cases the same way. We first look at your space and then suggest what suits it."] },
+          { kind: "steps", heading: "How we work", items: [
+            "Inspection of walls, ceilings, windows, light fittings and storage areas to see where lizards enter, hide and feed.",
+            "Humane capture and relocation wherever possible, within local wildlife regulations and applicable permissions.",
+            "Practical advice to make the space less inviting, so that lizards are less likely to return.",
+          ] },
+          { kind: "list", heading: "Simple ways to discourage lizards", items: [
+            "Seal gaps and cracks around windows, pipes, cables and vents.",
+            "Reduce the insects that attract lizards, especially around lights.",
+            "Keep food covered and kitchens and dining areas clean.",
+            "Keep storage areas, behind furniture and the space around wall fittings tidy.",
+          ] },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "wood-borer-control",
+    title: "Wood Borer Control",
+    short: "Inspection and treatment for wood borers that damage furniture, doors and wooden structures.",
+    description: "Wood borer control in Pune from Ample Pest Control Services: professional inspection, wood treatment and prevention for homes and commercial properties.",
+    image: "services/wood-borer/furniture-beetle",
+    alt: "Furniture beetle, a common wood borer",
+    bookAs: "wood-borer-control",
+    ambient: "woodborer",
+    sections: [
+      {
+        id: "about-wood-borers", col: "left", heading: "About wood borers",
+        blocks: [
+          { kind: "p", items: [
+            "Wood borers are beetles whose larvae, often called woodworms or grubs, tunnel through wood and feed on it. The adults lay their eggs in cracks and pores of wood, and the larvae can live and feed inside for months or even years, so the damage usually stays hidden for a long time. Several kinds of beetle are called wood borers, including furniture beetles and powderpost beetles.",
+          ] },
+          { kind: "list", heading: "Signs of wood borer infestation", items: [
+            "Small round exit holes in wood, usually 1 to 2 mm across.",
+            "Fine, flour-like wood dust, called frass, on or below the wood.",
+            "Wood that sounds hollow when tapped, or that feels weak or crumbles.",
+            "Fresh holes or dust appearing again after cleaning.",
+            "Small beetles near windows or lights, especially in the warmer months.",
+          ] },
+          { kind: "list", heading: "Damage wood borers can cause", items: [
+            "Furniture such as beds, tables, chairs, sofas and wardrobes.",
+            "Wooden doors, door and window frames.",
+            "Cupboards, shelves, panelling and wooden flooring.",
+            "Beams, rafters and other wooden structures, which can be weakened over time.",
+          ] },
+        ],
+      },
+      {
+        id: "wood-borer-treatment", col: "right", heading: "Inspection, treatment and prevention",
+        blocks: [
+          { kind: "p", items: ["Because the larvae live inside the wood, it is hard to judge an infestation by eye. A professional inspection shows whether the borers are still active and how far the damage has spread."] },
+          { kind: "steps", heading: "How we work", items: [
+            "Inspection: we check furniture, doors, frames, cupboards and any other wood, look for exit holes and frass, and tap the wood to find weak areas.",
+            "Treatment: a suitable wood-treatment product is applied to the affected wood, by spray or by treating the holes, and nearby untreated wood is treated as well. The method depends on the type of wood and the extent of the problem.",
+            "Advice: we explain which items can be saved and which may need repair or replacement, and how to protect the wood afterwards.",
+          ] },
+          { kind: "list", heading: "Preventive measures", items: [
+            "Keep wood dry and well ventilated, and repair leaks and damp patches.",
+            "Seal, polish or varnish wooden surfaces so that beetles cannot lay eggs in bare wood.",
+            "Check new or second-hand furniture before bringing it indoors.",
+            "Inspect wooden items regularly, especially those stored in store rooms or cupboards.",
+          ] },
+          { kind: "list", heading: "Residential and commercial wood borer control", items: [
+            "Homes and apartments: furniture, doors, cupboards, flooring and wooden fittings.",
+            "Offices, shops and showrooms with wooden furniture, panelling and partitions.",
+            "Hotels, restaurants, godowns and other properties with wooden structures or stored timber.",
+          ] },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "silverfish-control",
+    title: "Silverfish Control",
+    short: "Inspection, treatment and prevention for silverfish that damage books, clothes and paper.",
+    description: "Silverfish control in Pune from Ample Pest Control Services: professional inspection and treatment, with prevention advice for homes and offices.",
+    image: "services/silverfish/silverfish-insect",
+    alt: "Silverfish, a small silvery wingless insect",
+    bookAs: "silverfish-control",
+    ambient: "silverfish",
+    sections: [
+      {
+        id: "about-silverfish", col: "left", heading: "About silverfish",
+        blocks: [
+          { kind: "p", items: [
+            "Silverfish are small, wingless insects, usually about 1 cm long, with a silvery-grey, carrot-shaped body, two long antennae and three bristles at the tail. They move quickly with a wriggling, fish-like motion, which gives them their name. They prefer dark, damp, undisturbed places and are mostly active at night. They feed on starchy materials such as paper, glue, book bindings, cardboard, cotton and linen.",
+          ] },
+          { kind: "list", heading: "Common infestation areas", items: [
+            "Bookshelves, cupboards, wardrobes and storage boxes.",
+            "Bathrooms, kitchens and under sinks, where it is humid.",
+            "Behind skirting boards, wallpaper and wall cracks.",
+            "Store rooms, basements, attics, archives and file rooms.",
+          ] },
+          { kind: "list", heading: "Signs of silverfish infestation", items: [
+            "Live silverfish seen at night, or when a cupboard or box is opened.",
+            "Irregular holes, scrapes or thin patches on paper, book spines and wallpaper.",
+            "Yellow stains and small black, pepper-like droppings.",
+            "Shed, scale-like skins in storage areas.",
+          ] },
+          { kind: "list", heading: "Damage silverfish can cause", items: [
+            "Books, documents, photographs and other paper.",
+            "Clothes, especially cotton, linen, silk and starched fabrics.",
+            "Cardboard boxes, wallpaper and the glue that holds them together.",
+            "Other stored belongings kept in damp, undisturbed places.",
+          ] },
+        ],
+      },
+      {
+        id: "silverfish-treatment", col: "right", heading: "Inspection, treatment and prevention",
+        blocks: [
+          { kind: "steps", heading: "How we work", items: [
+            "Inspection: we check the damp, dark and undisturbed areas of your property, including storage, shelving, cracks and bathrooms, to find where silverfish hide and breed.",
+            "Treatment: we treat cracks, crevices and hiding places with a suitable, targeted treatment, chosen for the area and the items stored there.",
+            "Advice and follow-up: we tell you what to move or protect, and arrange a follow-up visit if one is needed.",
+          ] },
+          { kind: "list", heading: "Preventive measures for homes and offices", items: [
+            "Reduce humidity: ventilate rooms, repair leaks and use a dehumidifier in damp areas.",
+            "Store books, papers, clothes and documents in clean, dry, sealed containers.",
+            "Keep stored items off the floor and away from damp walls.",
+            "Declutter store rooms and clear cardboard boxes and old papers that are no longer needed.",
+            "Clean shelves and cupboards regularly, and seal cracks and gaps in walls and around pipes.",
+          ] },
+        ],
+      },
+    ],
+  },
+  {
     slug: "residential-pest-control",
     title: "Residential Pest Control Services",
     short: "Pest control for homes, inside and out, planned around your needs.",
@@ -364,7 +511,7 @@ export const mainServices: MainService[] = [
         { icon: "bug", title: "Cockroaches", href: "/services/cockroach-control/" },
         { icon: "rat", title: "Rodents", href: "/services/rodent-control/" },
         { icon: "bug", title: "Ants", href: "/services/ant-control/" },
-        { icon: "bug", title: "Lizards", href: "/services/pest-control/lizard-control/" },
+        { icon: "bug", title: "Lizards", href: "/services/lizard-control/" },
         { icon: "web", title: "Spiders", href: "/services/spider-control/" },
         { icon: "bug", title: "Mosquitoes", href: "/services/mosquito-control/" },
       ],
