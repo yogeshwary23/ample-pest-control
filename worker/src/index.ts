@@ -3,7 +3,7 @@
  * POST JSON -> validate -> email the business through Resend -> { ok: true }.
  * Configuration lives in ../wrangler.toml and Worker secrets; nothing secret is in this file.
  */
-import { serviceLabel } from "../../src/data/booking";
+import { serviceLabels } from "../../src/data/booking";
 import { cleanEnquiry, validateEnquiry, type Enquiry } from "../../src/lib/enquiry";
 
 export interface Env {
@@ -30,7 +30,7 @@ function emailText(e: Enquiry) {
   return [
     "New website enquiry",
     "",
-    `Service:        ${serviceLabel(e.service)}`,
+    `Services:       ${serviceLabels(e.services).join(", ")}`,
     `Name:           ${e.name}`,
     `Mobile:         ${e.mobile}`,
     `Email:          ${e.email || "Not provided"}`,
@@ -96,7 +96,7 @@ const worker = {
         body: JSON.stringify({
           from: env.ENQUIRY_FROM,
           to: [env.ENQUIRY_TO],
-          subject: `Website enquiry: ${serviceLabel(enquiry.service)} - ${enquiry.name}`.replace(/[\r\n]+/g, " "),
+          subject: `Website enquiry: ${serviceLabels(enquiry.services).join(", ")} - ${enquiry.name}`.replace(/[\r\n]+/g, " "),
           text: emailText(enquiry),
         }),
       });

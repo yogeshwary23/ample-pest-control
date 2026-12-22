@@ -1,4 +1,4 @@
-import { BadgeCheck, Building2, Check, HeartHandshake, Sparkles, Wallet } from "lucide-react";
+import { BadgeCheck, Check, HeartHandshake, Leaf, SlidersHorizontal, ShieldCheck, Target, UserCheck } from "lucide-react";
 import { company, verifiedClaims, whyChooseUs } from "@/data/company";
 import { pageMeta } from "@/lib/seo";
 import { Photo } from "@/components/ui/Photo";
@@ -8,23 +8,30 @@ import { HeroVisual } from "@/components/home/HeroVisual";
 import { FeatureCards } from "@/components/home/FeatureCards";
 import { ScrollCue } from "@/components/home/ScrollCue";
 import { ServicesSplit } from "@/components/home/ServicesSplit";
+import { TrustBanner } from "@/components/ui/TrustBanner";
 
 export const metadata = pageMeta({
-  title: "Pest Control in Pune for Homes and Businesses | Ample Pest Control",
-  description: "Professional pest control and sanitization for homes and businesses across Pune, Maharashtra. Cockroach, termite, bed bug, mosquito and rodent control.",
+  title: "Pest Control Services in Pune | Government Licensed \u2013 Ample Pest Control",
+  description: "Government licensed pest control services in Pune and PCMC: residential and commercial pest control, cockroach control, termite treatment, bed bug treatment and rodent control.",
   path: "/",
 });
 
-const whyIcons = [BadgeCheck, Sparkles, Building2, Wallet, HeartHandshake];
+const whyIcons = [BadgeCheck, UserCheck, Leaf, ShieldCheck, Target, SlidersHorizontal, HeartHandshake];
 
 export default function HomePage() {
   return (
     <>
       <section className="hero">
-        <h1 className="hero-title"><span>Protect Your Space.</span> <em>Live Pest-Free.</em></h1>
+        <h1 className="hero-title"><span>{company.tagline[0]}</span> <em>{company.tagline[1]}</em></h1>
         <HeroVisual />
         <ScrollCue target="about" />
       </section>
+
+      <TrustBanner
+        title="Government Licensed Pest Control Service Provider"
+        text="Professional pest management for homes and businesses."
+        note={company.supportingTagline}
+      />
 
       <section className="section about" id="about">
         <div className="container about-grid">

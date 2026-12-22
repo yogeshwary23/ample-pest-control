@@ -41,7 +41,11 @@ const localBusiness = {
     postalCode: contact.postalCode,
     addressCountry: "IN",
   },
-  areaServed: { "@type": "City", name: company.city },
+  areaServed: [
+    { "@type": "City", name: company.city },
+    { "@type": "City", name: "Pimpri-Chinchwad" },
+    { "@type": "AdministrativeArea", name: "Pune District" },
+  ],
 };
 
 /* First entry of a session on the Home page only (never on other pages or with reduced motion). Plain script so the intro does not wait for React. */

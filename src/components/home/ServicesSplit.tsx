@@ -15,6 +15,13 @@ const CUTOUTS: Record<string, string> = {
   "services/rodent/rat-at-entry-gap": "mouse",
 };
 
+/** Home-card wording for the newer services (their own pages keep their existing text). */
+const HOME_TEXT: Record<string, string> = {
+  "lizard-control": "Professional lizard control in Pune, with humane handling wherever possible.",
+  "wood-borer-control": "Inspection and treatment for wood borers that damage furniture, doors and wooden structures.",
+  "silverfish-control": "Inspection, treatment and prevention for silverfish that damage books, clothes and paper.",
+};
+
 /** A loose cluster of leaves in three greens: [x, y, rotation, scale, shade]. */
 function Leaves({ className, leaves }: { className: string; leaves: [number, number, number, number, 0 | 1 | 2][] }) {
   const fills = ["url(#leaf-light)", "url(#leaf-mid)", "url(#leaf-deep)"];
@@ -35,7 +42,7 @@ function Leaves({ className, leaves }: { className: string; leaves: [number, num
   );
 }
 
-/** Home "Our services": introduction and photograph on one half of the screen, the eight services on the other. */
+/** Home "Our services": introduction and photograph on one half of the screen, the pest-control services on the other. */
 export function ServicesSplit() {
   return (
     <section className="section services-split" id="services">
@@ -61,12 +68,12 @@ export function ServicesSplit() {
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={`/images/pests/${CUTOUTS[service.image]}.webp`} alt="" width={140} height={100} className="svc-cut" loading="lazy" decoding="async" />
                     ) : (
-                      <Photo name={service.image} alt="" sizes="120px" className="svc-thumb" />
+                      <Photo name={service.image} alt="" sizes="120px" className={`svc-thumb${service.slug === "lizard-control" ? " svc-thumb-lizard" : ""}`} />
                     )}
                   </span>
                   <span className="svc-body">
                     <h3>{service.title}</h3>
-                    <span>{service.short}</span>
+                    <span>{HOME_TEXT[service.slug] ?? service.short}</span>
                   </span>
                   <svg className="svc-wave" viewBox="0 0 160 40" preserveAspectRatio="none" aria-hidden="true">
                     <path d="M0 40C70 38 128 24 160 0v40z" fill="#a6ce39" /><path d="M50 40c50-2 86-12 110-28v28z" fill="#5f9e1f" />

@@ -335,6 +335,7 @@ export const getService = (category: CategoryId, slug: string) => services.find(
 export const featuredServices = [
   "cockroach-control", "bed-bug-control", "termite-control", "mosquito-control",
   "rodent-control", "ant-control", "fly-control", "spider-control",
+  "lizard-control", "wood-borer-control", "silverfish-control",
 ].map((slug) => pestServices.find((s) => s.slug === slug)!);
 
 export function relatedServices(service: Service, count = 3) {

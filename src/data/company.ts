@@ -8,11 +8,17 @@ export const company = {
   city: "Pune",
   region: "Maharashtra",
   description:
-    "Pest-control and sanitization solutions for residential and commercial properties in Pune, Maharashtra.",
-  vision: "To create a healthy and happy environment by controlling unwanted pests.",
-  // Derived from the client's stated company focus. Ask the client to confirm the wording.
-  mission:
-    "To help homes and businesses in Pune control unwanted pests through trained professionals, modern methods and affordable service options, with customer satisfaction at the centre.",
+    "Government licensed pest control services in Pune, Pimpri-Chinchwad (PCMC) and Pune District for residential and commercial properties.",
+  /** Main company tagline (official client wording). */
+  tagline: ["Complete Pest Protection.", "Healthier Living."],
+  /** Supporting tagline, used on the About page. */
+  supportingTagline: "Your Safety, Our Priority!",
+  /** Closing statement shown on the About page. */
+  closing: "Ample Pest Control Services \u2013 Protecting Your Home, Business & Environment.",
+  vision: "To become a trusted and preferred pest control service provider in Pune through quality services, customer trust and continuous improvement.",
+  mission: "To create cleaner, healthier and pest-free environments by providing professional, responsible and effective pest control solutions.",
+  /** Areas served, shown on the About page and in the structured data. */
+  serviceAreas: ["Pune City", "Pimpri-Chinchwad (PCMC)", "Pune District"],
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.example.com").replace(/\/$/, ""),
   /** The header and footer switch to this file automatically once it exists in /public. */
   logoPath: "/images/ample-logo.png",
@@ -58,11 +64,13 @@ export const claims = [
 export const verifiedClaims = claims.filter((c) => c.verified);
 
 export const whyChooseUs = [
-  { title: "Experienced Professionals", text: "Trained people who treat your property with care and attention." },
-  { title: "Modern Pest-Control Methods", text: "Gel, spray, fogging, baiting and proofing methods matched to the pest." },
-  { title: "Residential and Commercial Solutions", text: "Support for homes, societies, offices, kitchens, godowns and more." },
-  { title: "Affordable Service Options", text: "Practical options for one-off needs, with AMC available for cockroach control." },
-  { title: "Customer-Focused Approach", text: "We listen first, then recommend what suits your space and schedule." },
+  { title: "Government Licensed Service Provider", text: "A licensed pest control service provider you can book with confidence." },
+  { title: "Professional and Trained Team", text: "Experienced people who treat your property with care and attention." },
+  { title: "Environment-Friendly Treatment Options", text: "Responsible treatment options that take the environment into account." },
+  { title: "Safety-Focused Pest Management", text: "Safety comes first in how we plan, prepare and carry out every treatment." },
+  { title: "Reliable and Effective Solutions", text: "Methods matched to the pest and the property, aimed at long-lasting results." },
+  { title: "Customized Residential & Commercial Services", text: "Plans for homes, societies, offices, restaurants, warehouses and industries." },
+  { title: "Customer Satisfaction and Professional Support", text: "We listen first, keep you informed and follow up when needed." },
 ];
 
 /**

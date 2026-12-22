@@ -1,24 +1,15 @@
-import { BadgeCheck, Building2, CalendarCheck, Check, ClipboardList, Eye, HeartHandshake, Home, IndianRupee, Leaf, Search, Sparkles, SprayCan, Target, ShieldCheck, UserCheck } from "lucide-react";
+import { BadgeCheck, Building2, CalendarCheck, Check, ClipboardList, Eye, HeartHandshake, Home, Landmark, Leaf, MapPin, Search, ShieldCheck, SlidersHorizontal, Sparkles, SprayCan, Target, UserCheck } from "lucide-react";
 import { company, verifiedClaims, whyChooseUs } from "@/data/company";
 import { pageMeta } from "@/lib/seo";
 import { Reveal } from "@/components/animations/Reveal";
 import { LeafCorner } from "@/components/services/LeafCorner";
+import { TrustBanner } from "@/components/ui/TrustBanner";
 
 export const metadata = pageMeta({
-  title: "About Us",
-  description: "Ample Pest Control Services provides pest-control and sanitization solutions for residential and commercial properties in Pune.",
+  title: "About Us \u2013 Government Licensed Pest Control Pune",
+  description: "About Ample Pest Control Services, a government-licensed provider of residential and commercial pest control in Pune, PCMC and Pune District. Your Safety, Our Priority!",
   path: "/about/",
 });
-
-const focus = [
-  "Controlling unwanted pests",
-  "Residential and commercial pest-control solutions",
-  "Trained professionals",
-  "Modern pest-control methods",
-  "Affordable service options",
-  "Customer satisfaction",
-  "A healthier environment",
-];
 
 const approach = [
   { icon: Search, title: "Inspect & Listen", text: "We understand your concern and inspect the premises to identify the problem." },
@@ -27,11 +18,17 @@ const approach = [
   { icon: CalendarCheck, title: "Follow Up", text: "We ensure effective results with a follow-up and continued support if needed." },
 ];
 
-const whyIcons = [UserCheck, Sparkles, Building2, IndianRupee, HeartHandshake];
+const whyIcons = [BadgeCheck, UserCheck, Leaf, ShieldCheck, Target, SlidersHorizontal, HeartHandshake];
+const areaIcons = [Landmark, Building2, MapPin];
 
 export default function AboutPage() {
   return (
     <div className="ab-page">
+      <TrustBanner prominent
+        title="Government Licensed Pest Control Service Provider"
+        text={`${company.name} is a government-licensed pest control service provider in ${company.city}, serving homes, offices and commercial properties with trained professionals and a clear, honest approach.`}
+      />
+
       <section className="ab-hero">
         <LeafCorner />
         <LeafCorner flip />
@@ -40,7 +37,7 @@ export default function AboutPage() {
             <p className="sv-label"><span /><Leaf aria-hidden size={18} />About Us<span /></p>
             <h1>About {company.name}</h1>
             <p className="ab-lead">
-              Pest-control and sanitization solutions for residential and commercial properties in {company.city}, delivered with a professional, customer-focused approach.
+              Reliable, effective and environment-conscious pest management for residential and commercial properties in {company.city}.
             </p>
             <ul className="ab-tags" aria-label="What we do">
               <li><Home aria-hidden size={16} />Residential pest control</li>
@@ -51,43 +48,10 @@ export default function AboutPage() {
           <span className="ab-divider" aria-hidden="true" />
           <Reveal className="ab-col ab-copy" delay={100}>
             <p className="ab-eyebrow">About the company</p>
-            <h2>Pest control that starts with your space</h2>
-            <p className="ab-text">{company.name} provides pest-control and sanitization solutions for residential and commercial properties in {company.city}.</p>
-            <p className="ab-text">Our work is about controlling unwanted pests so that homes and workplaces can be healthier, more comfortable places to be. We are based in Kharadi, Pune, and serve customers who want a clear, practical answer to a pest problem.</p>
-            <ul className="ab-ticks" aria-label="Company focus">
-              {focus.map((f) => <li key={f}><Check aria-hidden size={16} />{f}</li>)}
-            </ul>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="ab-section ab-trust" aria-labelledby="ab-trust-title">
-        <div className="container">
-          <Reveal className="ab-trust-card">
-            <span className="ab-trust-badge" aria-hidden="true">
-              <ShieldCheck size={38} strokeWidth={1.7} />
-              <BadgeCheck className="ab-trust-tick" size={22} strokeWidth={2.2} />
-            </span>
-            <div>
-              <p className="ab-eyebrow">Trust &amp; credibility</p>
-              <h2 id="ab-trust-title">Government Registered Pest Control Service Provider</h2>
-              <p>{company.name} is a government registered pest control service provider in {company.city}, serving homes, offices and commercial properties with trained professionals and a clear, honest approach.</p>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="ab-section ab-vm" aria-label="Vision and mission">
-        <div className="container ab-vm-grid">
-          <Reveal className="ab-card ab-card-dark">
-            <span className="ab-icon"><Eye aria-hidden size={26} /></span>
-            <h2>Our Vision</h2>
-            <blockquote>&ldquo;{company.vision}&rdquo;</blockquote>
-          </Reveal>
-          <Reveal className="ab-card ab-card-dark" delay={100}>
-            <span className="ab-icon"><Target aria-hidden size={26} /></span>
-            <h2>Our Mission</h2>
-            <p>{company.mission}</p>
+            <h2>{company.supportingTagline}</h2>
+            <p className="ab-text">Welcome to {company.name}, a government-licensed pest control service provider committed to delivering reliable, effective and environment-conscious pest management solutions for residential and commercial properties.</p>
+            <p className="ab-text">We understand that pests can create serious problems for your health, hygiene, property and peace of mind. Our goal is to provide professional pest control services using appropriate treatment methods and quality products, with a focus on safety, customer satisfaction and long-lasting results.</p>
+            <p className="ab-text">Our experienced team provides customized pest management solutions to protect homes, offices, commercial establishments, societies, industries, warehouses, restaurants and other premises.</p>
           </Reveal>
         </div>
       </section>
@@ -142,6 +106,53 @@ export default function AboutPage() {
               ))}
             </ol>
           </div>
+        </div>
+      </section>
+
+      <section className="ab-section ab-vm" aria-label="Vision and mission">
+        <div className="container ab-vm-grid">
+          <Reveal className="ab-card ab-card-dark">
+            <span className="ab-icon"><Target aria-hidden size={26} /></span>
+            <h2>Our Mission</h2>
+            <p>{company.mission}</p>
+          </Reveal>
+          <Reveal className="ab-card ab-card-dark" delay={100}>
+            <span className="ab-icon"><Eye aria-hidden size={26} /></span>
+            <h2>Our Vision</h2>
+            <blockquote>&ldquo;{company.vision}&rdquo;</blockquote>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="ab-section ab-areas" aria-labelledby="ab-areas-title">
+        <div className="container">
+          <Reveal className="ab-areas-head">
+            <p className="ab-eyebrow">Where we work</p>
+            <h2 id="ab-areas-title">Our Service Areas</h2>
+            <p>We proudly provide pest control services across:</p>
+          </Reveal>
+          <ul className="ab-areas-list" role="list">
+            {company.serviceAreas.map((area, i) => {
+              const Icon = areaIcons[i] ?? MapPin;
+              return (
+                <li key={area}>
+                  <Reveal className="ab-area" delay={i * 80}>
+                    <span className="ab-area-icon"><Icon aria-hidden size={24} strokeWidth={1.8} /></span>
+                    <h3>{area}</h3>
+                  </Reveal>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
+      <section className="ab-closing" aria-label="Our promise">
+        <div className="container">
+          <Reveal>
+            <Leaf className="ab-closing-leaf" aria-hidden size={26} />
+            <p>{company.closing}</p>
+          </Reveal>
         </div>
       </section>
     </div>

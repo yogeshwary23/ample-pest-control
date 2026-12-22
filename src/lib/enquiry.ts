@@ -2,7 +2,8 @@
 import { bookingOptions, propertyTypes } from "../data/booking";
 
 export interface Enquiry {
-  service: string;
+  /** Booking option ids, one or more. */
+  services: string[];
   name: string;
   mobile: string;
   email: string;
@@ -15,7 +16,7 @@ export interface Enquiry {
 export type EnquiryErrors = Partial<Record<keyof Enquiry, string>>;
 
 export const emptyEnquiry: Enquiry = {
-  service: "", name: "", mobile: "", email: "", address: "", propertyType: "", preferredDate: "", message: "",
+  services: [], name: "", mobile: "", email: "", address: "", propertyType: "", preferredDate: "", message: "",
 };
 
 export const limits = { name: 80, address: 300, message: 1000 } as const;
@@ -34,9 +35,10 @@ export function todayIST(now = new Date()) {
 }
 
 export function cleanEnquiry(input: Partial<Record<keyof Enquiry, unknown>>): Enquiry {
+  const list = Array.isArray(input.services) ? (input.services as unknown[]).filter((v): v is string => typeof v === "string") : [];
   const text = (v: unknown) => (typeof v === "string" ? v.trim() : "");
   return {
-    service: text(input.service),
+    services: [...new Set(list)].slice(0, bookingOptions.length),
     name: text(input.name).replace(/\s+/g, " "),
     mobile: normalizeMobile(text(input.mobile)),
     email: text(input.email),
@@ -55,7 +57,8 @@ function isRealDate(value: string) {
 /** Expects a cleaned enquiry. */
 export function validateEnquiry(e: Enquiry): EnquiryErrors {
   const errors: EnquiryErrors = {};
-  if (!bookingOptions.some((o) => o.id === e.service)) errors.service = "Please choose a service.";
+  if (e.services.length === 0) errors.services = "Please select at least one service.";
+  else if (!e.services.every((id) => bookingOptions.some((o) => o.id === id))) errors.services = "Please choose services from the list.";
   if (e.name.length < 2 || e.name.length > limits.name || /[\d<>]/.test(e.name))
     errors.name = "Please enter your full name.";
   if (!/^[6-9]\d{9}$/.test(e.mobile)) errors.mobile = "Enter a valid 10-digit mobile number.";

@@ -19,6 +19,8 @@ export const bookingOptions = [
 export const propertyTypes = ["Home", "Office", "Commercial", "Society"] as const;
 
 export const serviceLabel = (id: string) => bookingOptions.find((o) => o.id === id)?.label ?? "";
+/** Names of the chosen services, in the order the form lists them. */
+export const serviceLabels = (ids: readonly string[]) => bookingOptions.filter((o) => ids.includes(o.id)).map((o) => o.label);
 
 /** Service detail pages by URL slug: the name used in enquiries and the matching booking option. Kept small so client code need not load the full page content. */
 export const servicePageNames: Record<string, { name: string; option: string }> = {

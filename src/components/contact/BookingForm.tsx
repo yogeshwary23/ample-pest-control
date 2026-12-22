@@ -3,7 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { useRef, useState } from "react";
 import { AlertCircle, ArrowLeft, ArrowRight, Check, LoaderCircle, MessageCircle, Phone, Send } from "lucide-react";
-import { bookingOptions, propertyTypes, serviceLabel } from "@/data/booking";
+import { bookingOptions, propertyTypes, serviceLabels } from "@/data/booking";
 import { company } from "@/data/company";
 import { cleanEnquiry, emptyEnquiry, limits, todayIST, validateEnquiry, type Enquiry, type EnquiryErrors } from "@/lib/enquiry";
 import { telHref, whatsappHref } from "@/lib/contact";
@@ -13,12 +13,13 @@ const steps = ["Service", "Details", "Review"];
 
 function summaryMessage(e: Enquiry) {
   return [
-    `Hello ${company.name}, I would like to book a service.`,
+    `Hello ${company.name}, I would like to book the following ${e.services.length > 1 ? "services" : "service"}.`,
     "",
     `Customer Name: ${e.name}`,
     `Mobile Number: ${e.mobile}`,
     e.email && `Email: ${e.email}`,
-    `Service: ${serviceLabel(e.service)}`,
+    `Services Required (${e.services.length}):`,
+    ...serviceLabels(e.services).map((name, i) => `${i + 1}. ${name}`),
     `Property Type: ${e.propertyType}`,
     `Address / Location: ${e.address}`,
     e.preferredDate && `Preferred Date: ${e.preferredDate}`,
@@ -36,7 +37,7 @@ export function BookingForm() {
 }
 
 function Wizard({ preset }: { preset: string }) {
-  const [data, setData] = useState<Enquiry>({ ...emptyEnquiry, service: preset });
+  const [data, setData] = useState<Enquiry>({ ...emptyEnquiry, services: preset ? [preset] : [] });
   const [step, setStep] = useState(preset ? 1 : 0);
   const [errors, setErrors] = useState<EnquiryErrors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
@@ -69,8 +70,14 @@ function Wizard({ preset }: { preset: string }) {
     if (first) requestAnimationFrame(() => topRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus());
   };
 
+  const toggleService = (id: string) => {
+    setData((d) => ({ ...d, services: d.services.includes(id) ? d.services.filter((s) => s !== id) : [...d.services, id] }));
+    setErrors((e) => ({ ...e, services: undefined }));
+    requestId.current = "";
+  };
+
   const nextFromService = () => {
-    if (!data.service) setErrors({ service: "Please choose a service." });
+    if (data.services.length === 0) setErrors({ services: "Please select at least one service." });
     else goTo(1);
   };
 
@@ -123,7 +130,7 @@ function Wizard({ preset }: { preset: string }) {
   const openWhatsApp = () => {
     const clean = cleanEnquiry(data);
     const found = validateEnquiry(clean);
-    if (Object.keys(found).length) { setErrors(found); goTo(found.service ? 0 : 1); return; }
+    if (Object.keys(found).length) { setErrors(found); goTo(found.services ? 0 : 1); return; }
     window.open(whatsappHref(summaryMessage(clean)), "_blank", "noopener,noreferrer");
   };
 
@@ -149,20 +156,24 @@ function Wizard({ preset }: { preset: string }) {
       <div className="step" key={step}>
         {step === 0 && (
           <form noValidate onSubmit={(e) => { e.preventDefault(); nextFromService(); }}>
-            <fieldset aria-describedby={errors.service ? "e-service" : undefined}>
+            <fieldset aria-describedby={errors.services ? "e-services" : "services-hint"}>
               <legend><h2 data-step-title tabIndex={-1}>Which service do you need?</h2></legend>
+              <p className="muted choices-hint" id="services-hint">Select one or more services</p>
               <div className="choices">
                 {bookingOptions.map((o) => (
                   <label key={o.id} className="choice">
-                    <input type="radio" name="service" value={o.id} checked={data.service === o.id} onChange={() => set("service", o.id)} />
-                    <span>{o.label}</span>
+                    <input type="checkbox" name="services" value={o.id} checked={data.services.includes(o.id)} onChange={() => toggleService(o.id)} />
+                    <span><i className="choice-box" aria-hidden="true"><Check size={14} strokeWidth={3} /></i>{o.label}</span>
                   </label>
                 ))}
               </div>
             </fieldset>
-            {error("service")}
+            <p className="choices-count" role="status" aria-live="polite" data-empty={data.services.length === 0 || undefined}>
+              {data.services.length === 0 ? "No service selected yet" : `${data.services.length} ${data.services.length === 1 ? "service" : "services"} selected`}
+            </p>
+            {error("services")}
             <div className="step-actions">
-              <button type="submit" className="btn btn-primary">Continue <ArrowRight aria-hidden size={18} /></button>
+              <button type="submit" className="btn btn-primary" disabled={data.services.length === 0}>Continue <ArrowRight aria-hidden size={18} /></button>
             </div>
           </form>
         )}
@@ -170,7 +181,7 @@ function Wizard({ preset }: { preset: string }) {
         {step === 1 && (
           <form noValidate onSubmit={(e) => { e.preventDefault(); nextFromDetails(); }}>
             <h2 data-step-title tabIndex={-1}>Your details</h2>
-            <p className="muted">Booking: <strong>{serviceLabel(data.service)}</strong></p>
+            <p className="muted">Booking ({data.services.length}): <strong>{serviceLabels(data.services).join(", ")}</strong></p>
             <div className="fields">
               <div className="field">
                 <label htmlFor="f-name">Full Name</label>
@@ -226,7 +237,7 @@ function Wizard({ preset }: { preset: string }) {
           <div>
             <h2 data-step-title tabIndex={-1}>Review your enquiry</h2>
             <dl className="summary">
-              <div><dt>Service</dt><dd>{serviceLabel(data.service)}</dd></div>
+              <div><dt>{data.services.length > 1 ? `Services (${data.services.length})` : "Service"}</dt><dd><ul className="summary-services">{serviceLabels(data.services).map((n) => <li key={n}><Check aria-hidden size={14} />{n}</li>)}</ul></dd></div>
               <div><dt>Full name</dt><dd>{data.name}</dd></div>
               <div><dt>Mobile</dt><dd>{data.mobile}</dd></div>
               {data.email && <div><dt>Email</dt><dd>{data.email}</dd></div>}
@@ -279,7 +290,7 @@ function Wizard({ preset }: { preset: string }) {
               <path d="M24 41 L35 52 L57 30" />
             </svg>
             <h2 data-step-title tabIndex={-1}>Enquiry received</h2>
-            <p className="lead">Thank you, {data.name}. Your {serviceLabel(data.service)} enquiry has reached us.</p>
+            <p className="lead">Thank you, {data.name}. Your enquiry for {serviceLabels(data.services).join(", ")} has reached us.</p>
             <h3>What happens next</h3>
             <ol className="next-steps">
               <li>We review the details you sent.</li>
