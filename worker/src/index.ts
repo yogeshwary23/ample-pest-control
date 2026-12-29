@@ -27,20 +27,26 @@ function reply(status: number, body: object, origin: string | null) {
 }
 
 function emailText(e: Enquiry) {
+  const services = serviceLabels(e.services);
   return [
-    "New website enquiry",
+    "NEW PEST CONTROL SERVICE ENQUIRY - AMPLE PEST CONTROL",
+    "Received from the website booking form.",
     "",
-    `Services:       ${serviceLabels(e.services).join(", ")}`,
+    "CUSTOMER",
     `Name:           ${e.name}`,
     `Mobile:         ${e.mobile}`,
     `Email:          ${e.email || "Not provided"}`,
+    "",
+    `SERVICES REQUESTED (${services.length})`,
+    ...services.map((name, i) => `${i + 1}. ${name}`),
+    "",
+    "PROPERTY",
     `Property type:  ${e.propertyType}`,
     `Preferred date: ${e.preferredDate || "Not specified"}`,
-    "",
-    "Address:",
+    "Address / location:",
     e.address,
     "",
-    "Message:",
+    "CUSTOMER MESSAGE / ADDITIONAL REQUIREMENTS",
     e.message || "None",
   ].join("\n");
 }
@@ -96,7 +102,9 @@ const worker = {
         body: JSON.stringify({
           from: env.ENQUIRY_FROM,
           to: [env.ENQUIRY_TO],
-          subject: `Website enquiry: ${serviceLabels(enquiry.services).join(", ")} - ${enquiry.name}`.replace(/[\r\n]+/g, " "),
+          subject: "New Pest Control Service Enquiry \u2013 Ample Pest Control",
+          // Pressing Reply writes to the customer, when they gave a (validated) email address.
+          ...(enquiry.email && { reply_to: enquiry.email }),
           text: emailText(enquiry),
         }),
       });
