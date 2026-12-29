@@ -16,8 +16,8 @@ function Step({ dir, target }: { dir: "prev" | "next"; target?: Neighbour }) {
 }
 
 /** Cream / light-green hero with leaf corners, shared by every service detail page. */
-export function ServiceHero({ title, text, crumbs, prev, next, steps = false }: {
-  title: string; text: string; crumbs: Crumb[]; prev?: Neighbour; next?: Neighbour; steps?: boolean;
+export function ServiceHero({ title, text, tagline, crumbs, prev, next, steps = false }: {
+  title: string; text: string; tagline?: string; crumbs: Crumb[]; prev?: Neighbour; next?: Neighbour; steps?: boolean;
 }) {
   // The visible breadcrumb is gone; keep the same trail as structured data for search engines.
   const trail: Crumb[] = [{ label: "Home", href: "/" }, ...crumbs];
@@ -47,6 +47,7 @@ export function ServiceHero({ title, text, crumbs, prev, next, steps = false }: 
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
           <h1>{title}</h1>
           <p className="lead">{text}</p>
+          {tagline && <p className="sd-tagline">{tagline}</p>}
         </div>
       </section>
     </>

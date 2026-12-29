@@ -8,10 +8,10 @@ const DOME = { x: 8.6, y: 10.5, z: 0.4 };
 
 /** Where each pest meets the dome (degrees from the right) and how it is shown in its circle. */
 const PESTS = [
-  { name: "Ants", angle: 160, side: 1, make: ant, size: 0.41, background: ["#f4ead3", "#cdbd9a"], from: [0.1, 6.2, 3.6], at: [0, 0.35, 0] },
   { name: "Cockroaches", angle: 122, side: 1, make: cockroach, size: 0.255, background: ["#f3ecdd", "#c3b79d"], from: [0.2, 6.4, 3.0], at: [0.1, 0.2, 0] },
   { name: "Termites", angle: 58, side: -1, make: termite, size: 0.215, background: ["#6e4126", "#2c180d"], from: [0.2, 6.2, 3.6], at: [0, 0.3, 0] },
   { name: "Mosquitoes", angle: 20, side: -1, make: mosquito, size: 0.3, background: ["#e9f0d4", "#a9b987"], from: [1.4, 3.2, 6.2], at: [0, 0.85, 0], flies: true },
+  { name: "Ants", angle: 160, side: 1, make: ant, size: 0.41, background: ["#f4ead3", "#cdbd9a"], from: [0.1, 6.2, 3.6], at: [0, 0.35, 0] },
 ];
 
 /** A small studio for one pest: it walks (or hovers) in place, facing the house. */

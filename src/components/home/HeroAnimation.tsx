@@ -26,7 +26,7 @@ function canRender() {
 }
 
 /**
- * The hero art. A poster of the film's first frame (the ants, already crawling) is in the page, and the film
+ * The hero art. A poster of the film's first frame (the cockroaches, already running) is in the page, and the film
  * takes over from it. `children` is the earlier still artwork, kept for visitors who cannot or should
  * not play the film.
  */
@@ -136,7 +136,7 @@ export function HeroAnimation({ children, label }: { children: ReactNode; label:
   const live = mode === "live";
   return (
     <>
-      <div className={`hero-art${live ? " is-live" : ""}${mode === "still" ? "" : " has-captions"}`} role="img" aria-label={mode === "still" ? label : "An animation of ants, cockroaches, termites and mosquitoes at work in a home, followed by a green protective shield forming around the house that stops each of them outside"}>
+      <div className={`hero-art${live ? " is-live" : ""}${mode === "still" ? "" : " has-captions"}`} role="img" aria-label={mode === "still" ? label : "An animation of cockroaches, termites, mosquitoes and ants at work in a home, followed by a green protective shield forming around the house that stops each of them outside"}>
         {mode === "still" ? children : (
           <picture>
             {/* Visitors who ask for less motion get the still artwork straight away. */}

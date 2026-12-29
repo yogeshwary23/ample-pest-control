@@ -7,6 +7,8 @@ import { pageMeta } from "@/lib/seo";
 import { Photo } from "@/components/ui/Photo";
 import { Reveal } from "@/components/animations/Reveal";
 import { ServiceHero } from "./ServiceHero";
+import { RichServiceDetail } from "./RichServiceDetail";
+import { TermiteServiceDetail } from "./TermiteServiceDetail";
 import { CockroachCrawler } from "./CockroachCrawler";
 import { BedBugCrawler } from "./BedBugCrawler";
 import { PestField } from "./PestField";
@@ -18,7 +20,8 @@ export const mainServiceParams = () => mainServices.map((s) => ({ slug: s.slug }
 export const mainServiceMetadata = async ({ params }: MainSlugProps) => {
   const service = getMainService((await params).slug);
   if (!service) return {};
-  return pageMeta({ title: `${service.title} in ${company.city}`, description: service.description, path: mainServicePath(service) });
+  const meta = pageMeta({ title: service.metaTitle ?? `${service.title} in ${company.city}`, description: service.description, path: mainServicePath(service) });
+  return service.keywords ? { ...meta, keywords: service.keywords } : meta;
 };
 
 function Blocks({ blocks }: { blocks: Block[] }) {
@@ -225,9 +228,10 @@ export async function MainServiceDetail({ params }: MainSlugProps) {
       {service.ambient === "cockroach" && <CockroachCrawler />}
       {service.ambient === "bedbug" && <BedBugCrawler />}
       {service.ambient && service.ambient !== "cockroach" && service.ambient !== "bedbug" && <PestField key={service.ambient} species={service.ambient} />}
-      <ServiceHero title={service.title} text={service.short} steps prev={prev} next={next}
+      <ServiceHero title={service.rich?.title ?? service.termite?.title ?? service.title} text={service.rich?.subtitle ?? service.termite?.subtitle ?? service.short} tagline={service.termite?.tagline} steps prev={prev} next={next}
         crumbs={[{ label: "Services", href: "/services/" }, { label: service.title }]} />
 
+      {service.rich ? <RichServiceDetail service={service} page={service.rich} /> : service.termite ? <TermiteServiceDetail service={service} page={service.termite} /> : (
       <section className="sd">
         <div className="container">
           {service.audience ? (
@@ -259,6 +263,7 @@ export async function MainServiceDetail({ params }: MainSlugProps) {
           <p className="note sd-note">Please ask our team about any preparation, ventilation or re-entry precautions that apply to your property.</p>
         </div>
       </section>
+      )}
     </>
   );
 }

@@ -12,21 +12,21 @@ const FINALE = 14.8;
 export const DURATION = FINALE + 9;
 const builders = { exterior, ants, kitchen, wardrobe, mosquitoes };
 
-/** One loop. It opens straight on the ants, already crawling, and ends on the finale. */
+/** One loop. It opens straight on the cockroaches, already running, and ends on the finale. */
 const TIMELINE = [
-  { scene: "ants", from: 0, local: (t) => t },
-  { scene: "kitchen", from: 3.7, local: (t) => t - 3.7 },
-  { scene: "wardrobe", from: 7.4, local: (t) => t - 7.4 },
-  { scene: "mosquitoes", from: 11.1, local: (t) => t - 11.1 },
+  { scene: "kitchen", from: 0, local: (t) => t },
+  { scene: "wardrobe", from: 3.7, local: (t) => t - 3.7 },
+  { scene: "mosquitoes", from: 7.4, local: (t) => t - 7.4 },
+  { scene: "ants", from: 11.1, local: (t) => t - 11.1 },
   { scene: "exterior", from: FINALE, local: (t) => t - FINALE },
 ];
 
 /** When each explanation is on screen, in seconds of the loop. */
 const CAPTIONS = [
-  ["ants", 0.2, 3.7],
-  ["kitchen", 3.95, 7.4],
-  ["wardrobe", 7.65, 11.1],
-  ["mosquitoes", 11.35, FINALE],
+  ["kitchen", 0.2, 3.7],
+  ["wardrobe", 3.95, 7.4],
+  ["mosquitoes", 7.65, 11.1],
+  ["ants", 11.35, FINALE],
   ["shield", FINALE + 0.9, DURATION - 0.4],
 ];
 
@@ -114,8 +114,8 @@ export async function createHero({ container, assets = "/hero3d", tier = 0, focu
     const entry = TIMELINE[i];
     const since = time - entry.from;
     // Scenes change with a wipe: each side of the line shows one sharp frame, never two blended together.
-    // The finale gives way to the ants with the same wipe, but only once the loop has come round:
-    // the very first frame is the ants themselves, with no transition before them.
+    // The finale gives way to the cockroaches with the same wipe, but only once the loop has come round:
+    // the very first frame is the cockroaches themselves, with no transition before them.
     const wiping = (i > 0 || looped) && since < WIPE;
     if (wiping && fadeKey !== i) {
       renderShot(i > 0 ? TIMELINE[i - 1] : TIMELINE[TIMELINE.length - 1], i > 0 ? entry.from : DURATION);
@@ -161,8 +161,8 @@ export async function createHero({ container, assets = "/hero3d", tier = 0, focu
   caption = "";
   await finale.prepare();
   performance.mark("hero:finale-ready");
-  // Only the opening scene (the ants) has to be ready before the film starts, so a cold GPU does not keep the
-  // visitor waiting on every scene's shaders. The others compile in the background while the ants play.
+  // Only the opening scene (the cockroaches) has to be ready before the film starts, so a cold GPU does not keep the
+  // visitor waiting on every scene's shaders. The others compile in the background while the cockroaches play.
   await renderer.compileAsync(scenes[TIMELINE[0].scene].scene, camera);
   performance.mark("hero:compiled");
   draw(0);

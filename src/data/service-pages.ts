@@ -41,6 +41,37 @@ export interface AudienceItem {
   text: Text[];
 }
 
+/** A fully designed page for one service (its own sections), used instead of the generic cards. */
+export interface RichPage {
+  title: string;
+  subtitle: string;
+  intro: string[];
+  signs: { heading: string; items: { icon: "stain" | "bite" | "bug" | "egg" | "smell" | "crack"; text: string }[] };
+  process: { heading: string; steps: { title: string; text: string }[] };
+  benefits: { heading: string; items: string[] };
+  areas: { heading: string; items: string[] };
+  precautions: { heading: string; before: { heading: string; items: string[] }; after: { heading: string; items: string[] } };
+  why: { heading: string; text: string; licensed: string; items: string[] };
+  locations: { heading: string; items: string[] };
+  cta: { heading: string; text: string; brand: string; tagline: string; closing: string };
+}
+
+/** Anti-Termite page: its own sections (treatment types, reticulation piping system, signs, who we serve). */
+export interface TermitePage {
+  title: string; subtitle: string; tagline: string;
+  intro: string[];
+  standard: { code: string; text: string; note: string };
+  types: { heading: string; items: { title: string; text: string; procedureHeading: string; procedure: string[]; benefitsHeading: string; benefits: string[] }[] };
+  reticulation: { heading: string; subheading: string; tagline: string; text: string[]; whatHeading: string; whatItems: string[]; caption: string };
+  signs: { heading: string; items: { icon: "tube" | "hollow" | "frame" | "paint" | "wings" | "activity"; text: string }[]; note: string };
+  residential: { heading: string; lead: string; items: string[] };
+  commercial: { heading: string; lead: string; items: string[] };
+  benefits: { heading: string; items: string[] };
+  why: { heading: string; text: string; licensed: string; items: string[] };
+  locations: { heading: string; lead: string; items: string[] };
+  cta: { heading: string; text: string[]; book: string; whatsapp: string; brand: string; tagline: string; values: string };
+}
+
 export interface MainService {
   slug: string;
   title: string;
@@ -57,6 +88,13 @@ export interface MainService {
   /** A tiny ambient animation for this page only (see CockroachCrawler). */
   ambient?: "cockroach" | "bedbug" | "mosquito" | "ant" | "fly" | "rodent" | "termite" | "spider" | "lizard" | "woodborer" | "silverfish";
   stacked?: boolean;
+  /** A bespoke page layout (see RichServiceDetail); the sections below are then only a fallback. */
+  rich?: RichPage;
+  /** The Anti-Termite page layout (see TermiteServiceDetail). */
+  termite?: TermitePage;
+  /** Page title (before the site name) and keywords, when they differ from the defaults. */
+  metaTitle?: string;
+  keywords?: string[];
   /** Name-only cards linking to the matching service page (the client text gives no per-pest description). */
   pests?: { heading: string; items: { icon: "bug" | "bed" | "worm" | "rat" | "web"; title: string; href: string }[] };
   audience?: { heading: string; items: AudienceItem[] };
@@ -117,11 +155,106 @@ export const mainServices: MainService[] = [
     slug: "bed-bug-control",
     title: "Bed Bugs Control",
     short: "Inspection, spray treatment and a second service fifteen days later.",
-    description: "Bed bug treatment in Pune: expert inspection, spraying of beds, mattresses, furniture and crevices, and a second service after fifteen days.",
+    description: "Professional bed bug treatment in Pune, Pimpri-Chinchwad (PCMC) and Pune District for homes, hotels, hostels and offices: inspection, targeted crack and crevice treatment and follow-up.",
     image: "services/bed-bug/bed-bug-on-fibres",
     alt: "Magnified bed bug resting on fibres",
     bookAs: "bed-bug-control",
     ambient: "bedbug",
+    rich: {
+      title: "Bed Bug Treatment Services",
+      subtitle: "Professional & Effective Bed Bug Control Solutions",
+      intro: [
+        "Bed bugs are small, blood-feeding insects that commonly hide in mattresses, beds, furniture, sofas, cracks, crevices, and other hidden areas. They usually become active at night and feed on human blood, causing itching, skin irritation, discomfort, and disturbed sleep.",
+        "Ample Pest Control Services provides professional and effective Bed Bug Treatment Solutions for residential and commercial properties. Our treatment approach focuses on identifying bed bug hiding places, reducing infestation levels, and controlling bed bugs at different stages of their life cycle.",
+      ],
+      signs: {
+        heading: "Common Signs of Bed Bug Infestation",
+        items: [
+          { icon: "stain", text: "Small reddish or brown stains on mattresses and bedsheets." },
+          { icon: "bite", text: "Itchy red bite marks on exposed skin." },
+          { icon: "bug", text: "Live bed bugs around mattress seams and bed frames." },
+          { icon: "egg", text: "Tiny eggs, eggshells, or shed insect skins." },
+          { icon: "smell", text: "Musty or unpleasant smell in heavily infested areas." },
+          { icon: "crack", text: "Bed bugs hiding in furniture joints, cracks, and crevices." },
+        ],
+      },
+      process: {
+        heading: "Our Professional Bed Bug Treatment Process",
+        steps: [
+          { title: "Inspection & Identification", text: "Our trained pest control professionals inspect mattresses, bed frames, furniture, sofas, headboards, and other suspected hiding areas to identify the extent of infestation." },
+          { title: "Treatment Planning", text: "Based on the inspection, we select a suitable treatment method and formulate a customized pest management plan." },
+          { title: "Professional Treatment Application", text: "We apply approved pest control products using appropriate equipment and application techniques, focusing on identified bed bug hiding places and infested areas." },
+          { title: "Targeted Crack & Crevice Treatment", text: "Special attention is given to bed joints, furniture gaps, wall cracks, skirting areas, and other potential hiding spots." },
+          { title: "Follow-Up Inspection", text: "Where required, follow-up inspection and additional treatment are recommended to improve control and address newly emerged bed bugs." },
+        ],
+      },
+      benefits: {
+        heading: "Benefits of Our Bed Bug Treatment",
+        items: [
+          "Professional inspection and treatment.",
+          "Targeted application for infested areas.",
+          "Suitable solutions for residential and commercial properties.",
+          "Trained and experienced pest control technicians.",
+          "Environment-conscious treatment practices.",
+          "Customized pest management solutions.",
+          "Guidance on post-treatment precautions.",
+        ],
+      },
+      areas: {
+        heading: "Areas Covered Under Bed Bug Treatment",
+        items: [
+          "Bedrooms and sleeping areas.",
+          "Mattresses and bed frames.",
+          "Sofas and upholstered furniture.",
+          "Headboards and wardrobes.",
+          "Furniture joints and cracks.",
+          "Hotels, hostels, and guest houses.",
+          "Offices and commercial premises.",
+        ],
+      },
+      precautions: {
+        heading: "Precautions Before & After Treatment",
+        before: {
+          heading: "Before Treatment",
+          items: [
+            "Remove unnecessary items and clutter from the affected room.",
+            "Wash bed linen, pillow covers, and washable fabrics as instructed.",
+            "Keep personal belongings and food items protected.",
+            "Follow the instructions provided by our pest control team.",
+          ],
+        },
+        after: {
+          heading: "After Treatment",
+          items: [
+            "Do not enter treated areas until the specified re-entry time has passed.",
+            "Follow all safety instructions provided by the technician.",
+            "Wash or clean treated items only as instructed.",
+            "Avoid disturbing treated cracks and crevices.",
+            "Maintain cleanliness and reduce clutter.",
+            "Follow the recommended inspection and follow-up schedule.",
+          ],
+        },
+      },
+      why: {
+        heading: "Why Choose Ample Pest Control Services?",
+        text: "Ample Pest Control Services is committed to providing reliable and professional pest management solutions. We focus on customer satisfaction, responsible treatment practices, and effective pest control services.",
+        licensed: "Government Licensed Pest Control Service Provider.",
+        items: [
+          "Residential & Commercial Pest Control.",
+          "Professional Service Approach.",
+          "Trained Technical Team.",
+          "Customer-Focused Solutions.",
+        ],
+      },
+      locations: { heading: "Our Service Locations", items: ["Pune City", "Pimpri-Chinchwad (PCMC)", "Pune District"] },
+      cta: {
+        heading: "Book Your Bed Bug Treatment Today!",
+        text: "Don't let bed bugs disturb your sleep and comfort. Contact Ample Pest Control Services for professional bed bug inspection and treatment solutions.",
+        brand: "AMPLE PEST CONTROL SERVICES",
+        tagline: "Your Safety, Our Priority!",
+        closing: "Contact Us Today for a Professional Bed Bug Treatment Service.",
+      },
+    },
     sections: [
       {
         id: "overview", col: "left", heading: "Bed bug treatment",
@@ -286,11 +419,173 @@ export const mainServices: MainService[] = [
     slug: "termite-control",
     title: "Termites Control",
     short: "Pre- and post-construction treatment, including drill-fill-seal.",
-    description: "Termite control in Pune: pre-construction and post-construction anti-termite treatment, including drill-fill-seal, wooden fixtures, mud tubes and external perimeter treatment.",
+    description: "Looking for professional Anti-Termite Treatment in Pune? Ample Pest Control Services offers pre-construction, post-construction and reticulation piping system solutions for residential and commercial properties.",
     image: "services/termite/termite-workers",
     alt: "Termite workers and soldiers on their nest material",
     bookAs: "termite-control",
     ambient: "termite",
+    metaTitle: "Anti-Termite Treatment in Pune",
+    keywords: [
+      "Anti Termite Treatment in Pune", "Termite Control Services Pune", "Pre Construction Anti Termite Treatment", "Post Construction Anti Termite Treatment",
+      "Termite Treatment Company Pune", "Termite Control Near Me", "Residential Termite Treatment", "Commercial Termite Treatment", "Termite Inspection Pune",
+      "Professional Pest Control Pune", "Anti-Termite Reticulation System Pune", "Termite Reticulation Piping System", "Underfloor Termite Treatment",
+    ],
+    termite: {
+      title: "Anti-Termite Treatment Services",
+      subtitle: "Effective & Reliable Termite Control Solutions",
+      tagline: "Protect Your Property. Prevent Termite Damage. Ensure Long-Term Safety.",
+      intro: [
+        "At Ample Pest Control Services, we provide professional Anti-Termite Treatment solutions to protect residential, commercial and industrial properties from destructive termite infestations.",
+        "Termites, commonly known as white ants, can cause serious damage to wooden furniture, doors, windows, flooring, documents and other structural components. Our scientifically planned termite management solutions help prevent termite entry, control existing infestations and protect your valuable property.",
+        "We use approved, suitable termiticides and professional application methods, following applicable safety guidelines and recommended treatment procedures.",
+      ],
+      standard: {
+        code: "IS 6313",
+        text: "Code of Practice for Anti-Termite Measures in Buildings, published by the Bureau of Indian Standards (BIS).",
+        note: "Mentioned for reference only; it is not a claim of certification.",
+      },
+      types: {
+        heading: "Types of Anti-Termite Treatment",
+        items: [
+          {
+            title: "Pre-Construction Anti-Termite Treatment",
+            text: "Pre-Construction Anti-Termite Treatment is carried out during the building construction stage to create a protective chemical barrier in the soil and at designated foundation areas. This treatment helps prevent termites from entering the building through the soil and foundation.",
+            procedureHeading: "Treatment Procedure",
+            procedure: [
+              "Treatment of bottom and sides of foundation trenches.",
+              "Treatment of backfilled soil along foundation walls.",
+              "Treatment of the plinth filling area.",
+              "Treatment below the floor and at relevant construction joints.",
+              "Treatment around service pipe entries and other vulnerable points.",
+            ],
+            benefitsHeading: "Benefits",
+            benefits: [
+              "Helps prevent termite entry from the ground.",
+              "Protects the building foundation.",
+              "Reduces the risk of future termite infestation.",
+              "Provides long-term protection when properly applied and maintained.",
+            ],
+          },
+          {
+            title: "Post-Construction Anti-Termite Treatment",
+            text: "Post-Construction Anti-Termite Treatment is designed for existing buildings where termite infestation is already present or preventive protection is required. Our trained technicians inspect affected areas and apply suitable treatment methods to control termite activity and establish a protective chemical barrier.",
+            procedureHeading: "Treatment Procedure",
+            procedure: [
+              "Inspection and identification of termite-affected areas.",
+              "Drilling of small holes at suitable locations, where required.",
+              "Chemical injection into the soil beneath floors and along wall-floor junctions.",
+              "Treatment of cracks, crevices and structural joints.",
+              "Application around door frames, window frames and other vulnerable wooden structures, where appropriate.",
+              "Sealing of drilled holes after treatment, where applicable.",
+            ],
+            benefitsHeading: "Benefits",
+            benefits: [
+              "Helps control existing termite infestation.",
+              "Protects wooden structures and furniture.",
+              "Helps prevent further termite activity.",
+              "Suitable for residential and commercial properties.",
+            ],
+          },
+        ],
+      },
+      reticulation: {
+        heading: "Anti-Termite Reticulation Piping System",
+        subheading: "Advanced Termite Protection for Buildings",
+        tagline: "Smart Protection. Easy Maintenance. Long-Term Termite Management.",
+        text: [
+          "At Ample Pest Control Services, we provide professional Anti-Termite Reticulation Piping System installation and treatment solutions for residential, commercial and industrial buildings.",
+          "An Anti-Termite Reticulation Piping System is an advanced termite management solution designed to distribute termiticide beneath floors and around selected building foundations through a specially designed network of perforated pipes and distribution points.",
+          "This system allows suitable termite-control chemicals to be introduced into the installed piping network without repeatedly drilling floors or disturbing the finished flooring during subsequent treatment applications, subject to system design and accessibility.",
+          "It is an ideal solution for new construction projects, residential buildings, commercial complexes, hotels, offices and other structures where convenient future termite treatment is desired.",
+        ],
+        whatHeading: "What is an Anti-Termite Reticulation System?",
+        whatItems: [
+          "The Anti-Termite Reticulation System is a concealed piping network installed during the construction stage, generally beneath the floor slab or in designated soil-treatment zones.",
+          "The network consists of specially designed perforated pipes, connectors, distribution manifolds and accessible injection points.",
+          "Termiticide is introduced through designated service points and distributed through the piping network to the intended treatment areas.",
+          "The system helps create or replenish a chemical treatment zone in accordance with the approved product label and system design.",
+        ],
+        caption: "Simplified illustration, not to scale. The actual layout depends on the building and the system design.",
+      },
+      signs: {
+        heading: "Common Signs of Termite Infestation",
+        items: [
+          { icon: "tube", text: "Mud tubes on walls and foundations." },
+          { icon: "hollow", text: "Hollow-sounding wooden furniture." },
+          { icon: "frame", text: "Damaged doors, windows and wooden frames." },
+          { icon: "paint", text: "Peeling paint or damaged wooden surfaces." },
+          { icon: "wings", text: "Discarded termite wings near windows and doors." },
+          { icon: "activity", text: "Visible termite activity in wooden structures." },
+        ],
+        note: "Watch out for these common warning signs. Early identification and professional treatment can help reduce costly property damage.",
+      },
+      residential: {
+        heading: "Termite Control for Residential Properties",
+        lead: "We provide termite inspection and treatment for:",
+        items: [
+          "Residential apartments and flats.",
+          "Independent houses and bungalows.",
+          "Villas and row houses.",
+          "Wooden doors and window frames.",
+          "Kitchen cabinets and wardrobes.",
+          "Wooden flooring and furniture.",
+        ],
+      },
+      commercial: {
+        heading: "Commercial & Industrial Termite Control",
+        lead: "We offer professional termite management solutions for:",
+        items: [
+          "Factories and industrial sheds.",
+          "Offices and commercial buildings.",
+          "Hotels and restaurants.",
+          "Warehouses and godowns.",
+          "Factories and industrial premises.",
+          "Shops and showrooms.",
+          "Educational institutions and other commercial establishments.",
+        ],
+      },
+      benefits: {
+        heading: "Common Service Benefits",
+        items: [
+          "Professional termite inspection.",
+          "Government-licensed pest control service provider.",
+          "Professional and trained technicians.",
+          "Residential and commercial pest control solutions.",
+          "Scientifically recommended treatment procedures.",
+          "Quality and approved pest-control products.",
+          "Customized treatment plans.",
+          "Customer-focused service approach.",
+          "Service documentation and guidance.",
+        ],
+      },
+      why: {
+        heading: "Why Choose Ample Pest Control Services?",
+        text: "A professional approach to termite management, from a government-licensed pest control service provider.",
+        licensed: "Government-Licensed Pest Control Service Provider.",
+        items: [
+          "Professional and trained technicians.",
+          "Residential and commercial pest control solutions.",
+          "Scientifically recommended treatment procedures.",
+          "Quality and approved pest-control products.",
+          "Customized treatment plans.",
+          "Customer-focused service approach.",
+          "Service documentation and guidance.",
+        ],
+      },
+      locations: { heading: "Our Service Locations", lead: "We provide professional Anti-Termite Treatment services across:", items: ["Pune City", "Pimpri-Chinchwad (PCMC)", "Pune District"] },
+      cta: {
+        heading: "Protect Your Property from Termites!",
+        text: [
+          "Don't wait until termites cause serious damage to your property. Choose professional termite inspection and treatment from Ample Pest Control Services.",
+          "Contact us today to schedule an inspection and get a customized Anti-Termite Treatment solution for your property.",
+        ],
+        book: "Book Your Termite Inspection Today",
+        whatsapp: "WhatsApp Us",
+        brand: "AMPLE PEST CONTROL SERVICES",
+        tagline: "Your Safety, Our Priority!",
+        values: "Professional | Reliable | Customer-Focused",
+      },
+    },
     sections: [
       {
         id: "about-termites", col: "left", heading: "About termites",

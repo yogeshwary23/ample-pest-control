@@ -2,10 +2,10 @@ import { ShieldCheck } from "lucide-react";
 import { AntIcon, CockroachIcon, MosquitoIcon, TermiteIcon } from "@/components/home/PestIcons";
 
 const PESTS = [
-  { id: "ants", Icon: AntIcon, title: "Ant Infestation", text: "Ants entering through wall cracks and gaps." },
   { id: "kitchen", Icon: CockroachIcon, title: "Cockroach Infestation", text: "Cockroaches hiding in kitchens and dark corners." },
   { id: "wardrobe", Icon: TermiteIcon, title: "Termite Damage", text: "Termites damaging wooden furniture and structures." },
   { id: "mosquitoes", Icon: MosquitoIcon, title: "Mosquito Infestation", text: "Mosquitoes breeding and entering living spaces." },
+  { id: "ants", Icon: AntIcon, title: "Ant Infestation", text: "Ants entering through wall cracks and gaps." },
 ];
 
 const SHIELD = {
